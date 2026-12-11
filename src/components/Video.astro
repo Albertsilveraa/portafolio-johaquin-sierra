@@ -3,31 +3,33 @@ import SectionHeading from './SectionHeading.astro';
 
 const videoId = 'Q0K9gJAnSic';
 const watchUrl = `https://www.youtube.com/watch?v=${videoId}`;
-const thumbnail = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+const thumbnail = `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`;
 ---
-<section id="video" class="mx-auto max-w-5xl scroll-mt-24 px-6 py-24">
-  <SectionHeading index="04" title="Video" />
-  <div class="mt-8" data-reveal>
-    <a
-      href={watchUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="group relative block aspect-video w-full overflow-hidden border border-line bg-surface"
-    >
-      <img
-        src={thumbnail}
-        alt="Video — Piezas editadas para marcas"
-        class="absolute inset-0 h-full w-full object-cover grayscale transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0"
-        loading="lazy"
-      />
-      <span class="absolute inset-0 flex items-center justify-center bg-bg/30 transition-colors group-hover:bg-bg/10">
-        <span class="flex h-16 w-16 items-center justify-center rounded-full border border-accent bg-bg/70 text-accent">
-          ▶
-        </span>
+<section id="video" class="mx-auto max-w-6xl scroll-mt-24 px-6 py-24">
+  <SectionHeading index="01" title="Video" />
+  <a
+    href={watchUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="group relative mt-8 block aspect-[16/9] w-full overflow-hidden rounded-3xl border border-line bg-bg md:aspect-[21/9]"
+    data-reveal
+  >
+    <img
+      src={thumbnail}
+      alt="Video — Piezas editadas para marcas"
+      class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+      loading="lazy"
+    />
+    <span class="absolute inset-0 bg-gradient-to-t from-bg via-bg/30 to-transparent" aria-hidden="true"></span>
+    <span class="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+      <span class="flex h-24 w-24 items-center justify-center rounded-full bg-fg text-bg shadow-[0_0_80px_-10px_rgba(255,255,255,0.45)] transition-transform duration-500 group-hover:scale-110">
+        <svg viewBox="0 0 24 24" class="ml-1 h-9 w-9 fill-current"><path d="M8 5v14l11-7z" /></svg>
       </span>
-    </a>
-    <p class="mt-4 text-sm text-muted">
-      Videos editados para marcas. <a href={watchUrl} target="_blank" rel="noopener noreferrer" class="text-fg underline decoration-accent decoration-2 underline-offset-4 hover:text-accent">Ver en YouTube ↗</a>
-    </p>
-  </div>
+    </span>
+    <span class="absolute bottom-0 left-0 right-0 flex flex-col gap-2 p-6 md:p-10">
+      <span class="font-display text-xs uppercase tracking-widest text-muted">Reel · Edición de video</span>
+      <span class="font-display text-3xl font-semibold leading-tight text-fg md:text-5xl">Videos editados para marcas</span>
+      <span class="font-display text-sm text-fg/80 underline decoration-2 underline-offset-4 group-hover:text-fg">Ver en YouTube ↗</span>
+    </span>
+  </a>
 </section>

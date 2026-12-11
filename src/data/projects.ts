@@ -1,6 +1,7 @@
 export interface ProjectAsset {
   label: string;
   href: string;
+  thumb: string;
 }
 
 export interface Project {
@@ -29,9 +30,9 @@ export const projects: Project[] = [
     color: '#C9B47E',
     gallery: ['fotos/zeifir-1.jpg', 'fotos/zeifir-5.jpg', 'fotos/zeifir-6.jpg', 'fotos/zeifir-10.jpg'],
     assets: [
-      { label: 'Catálogo ZEIFIR', href: '/docs/zeifir-catalogo.pdf' },
-      { label: 'Calendario de contenido TikTok', href: '/docs/zeifir-contenido-tiktok.pdf' },
-      { label: 'Piezas de campaña', href: '/docs/zeifir-posts-productos.pdf' },
+      { label: 'Catálogo ZEIFIR', href: '/docs/zeifir-catalogo.pdf', thumb: '/docs/thumbs/zeifir-catalogo.jpg' },
+      { label: 'Calendario de contenido TikTok', href: '/docs/zeifir-contenido-tiktok.pdf', thumb: '/docs/thumbs/zeifir-contenido-tiktok.jpg' },
+      { label: 'Piezas de campaña', href: '/docs/zeifir-posts-productos.pdf', thumb: '/docs/thumbs/zeifir-posts-productos.jpg' },
     ],
   },
   {
@@ -45,8 +46,8 @@ export const projects: Project[] = [
     coverImage: '/images/prj-02-cover.png',
     color: '#B8323F',
     assets: [
-      { label: 'Plan de negocio', href: '/docs/vintage-plan-de-negocio.pdf' },
-      { label: 'Carta de cócteles', href: '/docs/vintage-carta.pdf' },
+      { label: 'Plan de negocio', href: '/docs/vintage-plan-de-negocio.pdf', thumb: '/docs/thumbs/vintage-plan-de-negocio.jpg' },
+      { label: 'Carta de cócteles', href: '/docs/vintage-carta.pdf', thumb: '/docs/thumbs/vintage-carta.jpg' },
     ],
   },
   {
@@ -60,7 +61,7 @@ export const projects: Project[] = [
     coverImage: '/images/prj-03-cover.png',
     color: '#A7ADB7',
     assets: [
-      { label: 'Estrategia comercial completa', href: '/docs/estrategia-comercial-barrington.pdf' },
+      { label: 'Estrategia comercial completa', href: '/docs/estrategia-comercial-barrington.pdf', thumb: '/docs/thumbs/estrategia-comercial-barrington.jpg' },
     ],
   },
 ];

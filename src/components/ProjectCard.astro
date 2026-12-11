@@ -77,17 +77,30 @@ const hasSingleAsset = project.assets.length === 1;
       </div>
     )}
 
-    <div class={`grid gap-3 ${hasSingleAsset ? 'grid-cols-1' : 'sm:grid-cols-2'}`}>
+    <div class={`grid gap-5 ${hasSingleAsset ? 'grid-cols-1 sm:max-w-md' : 'sm:grid-cols-2'}`}>
       {project.assets.map((asset) => (
         <a
           href={withBase(asset.href)}
           target="_blank"
           rel="noopener noreferrer"
-          class="flex items-center justify-between gap-4 rounded-2xl px-5 py-4 text-sm font-semibold text-fg transition-transform duration-300 hover:-translate-y-0.5"
-          style="background: color-mix(in srgb, var(--c) 6%, transparent); border: 1px solid color-mix(in srgb, var(--c) 30%, transparent)"
+          class="group/pdf flex flex-col overflow-hidden rounded-2xl border bg-bg transition-transform duration-300 hover:-translate-y-1"
+          style="border-color: color-mix(in srgb, var(--c) 40%, transparent)"
         >
-          <span>{hasSingleAsset ? 'Ver PDF completo' : asset.label}</span>
-          <span aria-hidden="true" style="color: var(--c)">↗</span>
+          <div class="overflow-hidden border-b" style="border-color: color-mix(in srgb, var(--c) 25%, transparent)">
+            <img
+              src={withBase(asset.thumb)}
+              alt={`Vista previa: ${asset.label}`}
+              class="aspect-[4/3] w-full object-cover object-top transition-transform duration-500 group-hover/pdf:scale-105"
+              loading="lazy"
+            />
+          </div>
+          <div class="flex items-center justify-between gap-4 px-5 py-4">
+            <span class="font-display text-base font-semibold text-fg">{asset.label}</span>
+            <span
+              class="shrink-0 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider text-bg"
+              style="background: var(--c)"
+            >PDF ↗</span>
+          </div>
         </a>
       ))}
     </div>
