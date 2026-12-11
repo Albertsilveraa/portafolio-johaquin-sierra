@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
@@ -23,5 +23,10 @@ describe('portfolio assets', () => {
 
   it.each(expectedCovers)('public/images/%s exists', (file) => {
     expect(existsSync(join(root, 'public/images', file))).toBe(true);
+  });
+
+  it('public/fotos has the 27 gallery photos', () => {
+    const photos = readdirSync(join(root, 'public/fotos')).filter((f) => f.endsWith('.jpg'));
+    expect(photos).toHaveLength(27);
   });
 });

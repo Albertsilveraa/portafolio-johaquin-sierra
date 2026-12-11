@@ -1,0 +1,25 @@
+---
+import SectionHeading from './SectionHeading.astro';
+
+const videoId = 'Q0K9gJAnSic';
+const title = 'Video — Piezas editadas para marcas';
+---
+<section id="video" class="mx-auto max-w-5xl scroll-mt-24 px-6 py-24">
+  <SectionHeading index="04" title="Video" />
+  <div class="mt-8" data-reveal>
+    <div class="relative aspect-video w-full overflow-hidden border border-line bg-surface">
+      <iframe
+        class="absolute inset-0 h-full w-full"
+        src={`https://www.youtube-nocookie.com/embed/${videoId}`}
+        title={title}
+        loading="lazy"
+        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      ></iframe>
+    </div>
+    <p class="mt-4 text-sm text-muted">
+      Videos editados para marcas.
+    </p>
+  </div>
+</section>
