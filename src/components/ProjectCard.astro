@@ -10,46 +10,56 @@ const { project, delay = 0 } = Astro.props;
 const modalId = `modal-${project.code.toLowerCase()}`;
 ---
 <article
-  class="group flex flex-col gap-4 border border-line bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-[0_0_50px_-16px_var(--color-accent)]"
+  class="group grid gap-8 border-t border-line py-14 md:grid-cols-12 md:gap-10"
   data-reveal
   style={`--reveal-delay: ${delay}ms`}
 >
-  <button
-    type="button"
-    class="flex w-full flex-1 cursor-pointer flex-col gap-4 text-left"
-    data-open-modal={modalId}
-  >
-    <div class="flex items-center justify-between font-display text-xs uppercase tracking-widest text-muted">
+  <div class="flex flex-col gap-6 md:col-span-4 md:pt-2">
+    <div class="flex items-center gap-3 font-display text-xs uppercase tracking-widest text-muted">
       <span class="text-accent">{project.code}</span>
+      <span aria-hidden="true">/</span>
       <span>{project.year}</span>
     </div>
-    <div class="overflow-hidden">
-      <img
-        src={withBase(project.coverImage)}
-        alt={`Portada de ${project.title}`}
-        class="aspect-[4/3] w-full object-cover grayscale transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0"
-        loading="lazy"
-      />
-    </div>
-    <h3 class="font-display text-xl font-semibold">{project.title}</h3>
-    <p class="text-sm text-muted">{project.summary}</p>
-    <p class="font-display text-sm font-medium text-accent">{project.metric}</p>
+    <p class="font-display text-3xl font-semibold leading-tight text-accent md:text-4xl">
+      {project.metric}
+    </p>
     <ul class="flex flex-wrap gap-2">
       {project.tags.map((tag) => (
         <li class="rounded-full border border-line px-3 py-1 text-xs text-muted">{tag}</li>
       ))}
     </ul>
-  </button>
-  <div class="mt-auto flex flex-wrap gap-3 pt-4">
-    {project.assets.map((asset) => (
-      <a
-        href={withBase(asset.href)}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-sm font-medium text-fg underline decoration-accent decoration-2 underline-offset-4 hover:text-accent"
-      >
-        {project.assets.length > 1 ? asset.label : 'Ver PDF completo'} ↗
-      </a>
-    ))}
+  </div>
+
+  <div class="flex flex-col gap-6 md:col-span-8">
+    <button
+      type="button"
+      class="group/btn flex w-full cursor-pointer flex-col gap-6 text-left"
+      data-open-modal={modalId}
+    >
+      <h3 class="font-display text-4xl font-semibold leading-[1.05] tracking-tight transition-colors group-hover/btn:text-accent md:text-6xl">
+        {project.title}
+      </h3>
+      <div class="overflow-hidden border border-line">
+        <img
+          src={withBase(project.coverImage)}
+          alt={`Portada de ${project.title}`}
+          class="aspect-[16/10] w-full object-cover grayscale transition-all duration-700 group-hover:scale-[1.03] group-hover:grayscale-0"
+          loading="lazy"
+        />
+      </div>
+      <p class="max-w-xl text-base text-muted">{project.summary}</p>
+    </button>
+    <div class="flex flex-wrap gap-x-6 gap-y-3">
+      {project.assets.map((asset) => (
+        <a
+          href={withBase(asset.href)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-sm font-medium text-fg underline decoration-accent decoration-2 underline-offset-4 hover:text-accent"
+        >
+          {project.assets.length > 1 ? asset.label : 'Ver PDF completo'} ↗
+        </a>
+      ))}
+    </div>
   </div>
 </article>
