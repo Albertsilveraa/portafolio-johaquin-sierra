@@ -2,24 +2,32 @@
 import SectionHeading from './SectionHeading.astro';
 
 const videoId = 'Q0K9gJAnSic';
-const title = 'Video — Piezas editadas para marcas';
+const watchUrl = `https://www.youtube.com/watch?v=${videoId}`;
+const thumbnail = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
 ---
 <section id="video" class="mx-auto max-w-5xl scroll-mt-24 px-6 py-24">
   <SectionHeading index="04" title="Video" />
   <div class="mt-8" data-reveal>
-    <div class="relative aspect-video w-full overflow-hidden border border-line bg-surface">
-      <iframe
-        class="absolute inset-0 h-full w-full"
-        src={`https://www.youtube-nocookie.com/embed/${videoId}`}
-        title={title}
+    <a
+      href={watchUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="group relative block aspect-video w-full overflow-hidden border border-line bg-surface"
+    >
+      <img
+        src={thumbnail}
+        alt="Video — Piezas editadas para marcas"
+        class="absolute inset-0 h-full w-full object-cover grayscale transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0"
         loading="lazy"
-        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allowfullscreen
-      ></iframe>
-    </div>
+      />
+      <span class="absolute inset-0 flex items-center justify-center bg-bg/30 transition-colors group-hover:bg-bg/10">
+        <span class="flex h-16 w-16 items-center justify-center rounded-full border border-accent bg-bg/70 text-accent">
+          ▶
+        </span>
+      </span>
+    </a>
     <p class="mt-4 text-sm text-muted">
-      Videos editados para marcas.
+      Videos editados para marcas. <a href={watchUrl} target="_blank" rel="noopener noreferrer" class="text-fg underline decoration-accent decoration-2 underline-offset-4 hover:text-accent">Ver en YouTube ↗</a>
     </p>
   </div>
 </section>
