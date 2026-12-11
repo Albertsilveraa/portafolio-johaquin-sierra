@@ -8,24 +8,34 @@ interface Props {
 }
 const { project, delay = 0 } = Astro.props;
 const modalId = `modal-${project.code.toLowerCase()}`;
+const hasSingleAsset = project.assets.length === 1;
 ---
 <article
-  class="group grid gap-8 border-t border-line py-14 md:grid-cols-12 md:gap-10"
+  class="group relative grid gap-8 overflow-hidden rounded-3xl border p-6 md:grid-cols-12 md:gap-10 md:p-10"
+  style={`--c: ${project.color}; border-color: color-mix(in srgb, var(--c) 45%, transparent); background: radial-gradient(120% 80% at 0% 0%, color-mix(in srgb, var(--c) 24%, transparent), transparent 60%), var(--color-surface);`}
   data-reveal
-  style={`--reveal-delay: ${delay}ms`}
+  data-delay={delay}
 >
-  <div class="flex flex-col gap-6 md:col-span-4 md:pt-2">
-    <div class="flex items-center gap-3 font-display text-xs uppercase tracking-widest text-muted">
-      <span class="text-accent">{project.code}</span>
-      <span aria-hidden="true">/</span>
-      <span>{project.year}</span>
+  <div class="flex flex-col gap-6 md:col-span-4">
+    <div class="flex items-center gap-3">
+      <span
+        class="rounded-full px-3 py-1 font-display text-xs font-semibold uppercase tracking-widest text-bg"
+        style="background: var(--c)"
+      >{project.code}</span>
+      <span class="font-display text-xs uppercase tracking-widest text-muted">{project.year}</span>
     </div>
-    <p class="font-display text-3xl font-semibold leading-tight text-accent md:text-4xl">
+    <p
+      class="font-display text-3xl font-bold leading-tight md:text-4xl"
+      style="color: var(--c)"
+    >
       {project.metric}
     </p>
     <ul class="flex flex-wrap gap-2">
       {project.tags.map((tag) => (
-        <li class="rounded-full border border-line px-3 py-1 text-xs text-muted">{tag}</li>
+        <li
+          class="rounded-full px-3 py-1 text-xs font-medium text-fg"
+          style="background: color-mix(in srgb, var(--c) 18%, transparent); border: 1px solid color-mix(in srgb, var(--c) 55%, transparent)"
+        >{tag}</li>
       ))}
     </ul>
   </div>
@@ -33,13 +43,16 @@ const modalId = `modal-${project.code.toLowerCase()}`;
   <div class="flex flex-col gap-6 md:col-span-8">
     <button
       type="button"
-      class="group/btn flex w-full cursor-pointer flex-col gap-6 text-left"
+      class="flex w-full cursor-pointer flex-col gap-6 text-left"
       data-open-modal={modalId}
     >
-      <h3 class="font-display text-4xl font-semibold leading-[1.05] tracking-tight transition-colors group-hover/btn:text-accent md:text-6xl">
+      <h3 class="font-display text-4xl font-semibold leading-[1.05] tracking-tight transition-colors group-hover:text-fg md:text-6xl">
         {project.title}
       </h3>
-      <div class="overflow-hidden border border-line">
+      <div
+        class="overflow-hidden rounded-2xl"
+        style="box-shadow: 0 30px 80px -40px var(--c)"
+      >
         <img
           src={withBase(project.coverImage)}
           alt={`Portada de ${project.title}`}
@@ -49,15 +62,32 @@ const modalId = `modal-${project.code.toLowerCase()}`;
       </div>
       <p class="max-w-xl text-base text-muted">{project.summary}</p>
     </button>
-    <div class="flex flex-wrap gap-x-6 gap-y-3">
+
+    {project.gallery && (
+      <div class="grid grid-cols-4 gap-3">
+        {project.gallery.map((file, i) => (
+          <img
+            src={withBase(file)}
+            alt={`${project.title}, foto ${i + 1}`}
+            class="aspect-square w-full rounded-xl object-cover transition-transform duration-500 hover:-translate-y-1"
+            style="border: 1px solid color-mix(in srgb, var(--c) 50%, transparent)"
+            loading="lazy"
+          />
+        ))}
+      </div>
+    )}
+
+    <div class={`grid gap-3 ${hasSingleAsset ? 'grid-cols-1' : 'sm:grid-cols-2'}`}>
       {project.assets.map((asset) => (
         <a
           href={withBase(asset.href)}
           target="_blank"
           rel="noopener noreferrer"
-          class="text-sm font-medium text-fg underline decoration-accent decoration-2 underline-offset-4 hover:text-accent"
+          class="flex items-center justify-between gap-4 rounded-2xl px-5 py-4 text-sm font-semibold text-fg transition-transform duration-300 hover:-translate-y-0.5"
+          style="background: color-mix(in srgb, var(--c) 14%, transparent); border: 1px solid color-mix(in srgb, var(--c) 60%, transparent)"
         >
-          {project.assets.length > 1 ? asset.label : 'Ver PDF completo'} ↗
+          <span>{hasSingleAsset ? 'Ver PDF completo' : asset.label}</span>
+          <span aria-hidden="true" style="color: var(--c)">↗</span>
         </a>
       ))}
     </div>

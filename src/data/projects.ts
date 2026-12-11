@@ -11,6 +11,8 @@ export interface Project {
   metric: string;
   tags: string[];
   coverImage: string;
+  color: string;
+  gallery?: string[];
   assets: ProjectAsset[];
 }
 
@@ -24,6 +26,8 @@ export const projects: Project[] = [
     metric: '88% margen bruto sostenido',
     tags: ['Estrategia de marca', 'Growth', 'Pricing', 'Contenido'],
     coverImage: '/images/prj-01-cover.png',
+    color: '#2E6BFF',
+    gallery: ['fotos/zeifir-1.jpg', 'fotos/zeifir-5.jpg', 'fotos/zeifir-6.jpg', 'fotos/zeifir-10.jpg'],
     assets: [
       { label: 'Catálogo ZEIFIR', href: '/docs/zeifir-catalogo.pdf' },
       { label: 'Calendario de contenido TikTok', href: '/docs/zeifir-contenido-tiktok.pdf' },
@@ -39,6 +43,7 @@ export const projects: Project[] = [
     metric: 'Posicionamiento premium NSE A/B',
     tags: ['Posicionamiento', 'Pricing psicológico', 'Menú'],
     coverImage: '/images/prj-02-cover.png',
+    color: '#FF4D8D',
     assets: [
       { label: 'Plan de negocio', href: '/docs/vintage-plan-de-negocio.pdf' },
       { label: 'Carta de cócteles', href: '/docs/vintage-carta.pdf' },
@@ -53,6 +58,7 @@ export const projects: Project[] = [
     metric: '+30% ventas objetivo · -40% CAC objetivo',
     tags: ['Estrategia comercial', 'Segmentación', 'KPIs'],
     coverImage: '/images/prj-03-cover.png',
+    color: '#FFB020',
     assets: [
       { label: 'Estrategia comercial completa', href: '/docs/estrategia-comercial-barrington.pdf' },
     ],
