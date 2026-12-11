@@ -12,7 +12,7 @@ const hasSingleAsset = project.assets.length === 1;
 ---
 <article
   class="group relative grid gap-8 overflow-hidden rounded-3xl border p-6 md:grid-cols-12 md:gap-10 md:p-10"
-  style={`--c: ${project.color}; border-color: color-mix(in srgb, var(--c) 45%, transparent); background: radial-gradient(120% 80% at 0% 0%, color-mix(in srgb, var(--c) 24%, transparent), transparent 60%), var(--color-surface);`}
+  style={`--c: ${project.color}; border-color: color-mix(in srgb, var(--c) 22%, transparent); background: radial-gradient(120% 80% at 0% 0%, color-mix(in srgb, var(--c) 9%, transparent), transparent 60%), var(--color-surface);`}
   data-reveal
   data-delay={delay}
 >
@@ -34,7 +34,7 @@ const hasSingleAsset = project.assets.length === 1;
       {project.tags.map((tag) => (
         <li
           class="rounded-full px-3 py-1 text-xs font-medium text-fg"
-          style="background: color-mix(in srgb, var(--c) 18%, transparent); border: 1px solid color-mix(in srgb, var(--c) 55%, transparent)"
+          style="background: color-mix(in srgb, var(--c) 8%, transparent); border: 1px solid color-mix(in srgb, var(--c) 30%, transparent)"
         >{tag}</li>
       ))}
     </ul>
@@ -70,7 +70,7 @@ const hasSingleAsset = project.assets.length === 1;
             src={withBase(file)}
             alt={`${project.title}, foto ${i + 1}`}
             class="aspect-square w-full rounded-xl object-cover transition-transform duration-500 hover:-translate-y-1"
-            style="border: 1px solid color-mix(in srgb, var(--c) 50%, transparent)"
+            style="border: 1px solid color-mix(in srgb, var(--c) 25%, transparent)"
             loading="lazy"
           />
         ))}
@@ -84,7 +84,7 @@ const hasSingleAsset = project.assets.length === 1;
           target="_blank"
           rel="noopener noreferrer"
           class="flex items-center justify-between gap-4 rounded-2xl px-5 py-4 text-sm font-semibold text-fg transition-transform duration-300 hover:-translate-y-0.5"
-          style="background: color-mix(in srgb, var(--c) 14%, transparent); border: 1px solid color-mix(in srgb, var(--c) 60%, transparent)"
+          style="background: color-mix(in srgb, var(--c) 6%, transparent); border: 1px solid color-mix(in srgb, var(--c) 30%, transparent)"
         >
           <span>{hasSingleAsset ? 'Ver PDF completo' : asset.label}</span>
           <span aria-hidden="true" style="color: var(--c)">↗</span>
